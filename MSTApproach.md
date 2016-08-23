@@ -9,7 +9,7 @@ Our goal is to divide the *N* items up into *k* groups so that the minimum dista
 **Idea**: Maximum Minimum Distance
 
 1. Maintain clusters as a set of connected components of a graph. 
-2. Iteratively combine the clusters containing the two closest items by adding an edge between them. 
+2. Iteratively combine the clusters containing the two closest items by adding an edge between them. Any pair of elements whose _lcSubstrMetric_ value is greater than 0.35 are ignored. 
 3. Stop when there are k clusters. 
 
 To implement this idea we use Kruskal algorithm. Under this algorithm, the clusters are the connected components the algorithm has created after a certain point. The algorithm will delete the k -1 edges with the most dissimilar items from the MST. 

@@ -12,7 +12,7 @@ Our goal is to divide the *N* items up into *k* groups so that the minimum dista
 2. Iteratively combine the clusters containing the two closest items by adding an edge between them. 
 3. Stop when there are k clusters. 
 
-To implement this idea we use Kruskal's algorithm. Under this algorithm, the clusters are the connected components the algorithm has created after a certain point. The algorithm will delete the k -1 edges with the most dissimilar items from the MST. 
+To implement this idea we use Kruskal algorithm. Under this algorithm, the clusters are the connected components the algorithm has created after a certain point. The algorithm will delete the k -1 edges with the most dissimilar items from the MST. 
 
 ## Label recommendation
 
@@ -25,10 +25,3 @@ Let _C_ (e.g., "FooBar", "FooOk", "FooPen") be a given cluster produced by the K
 4. if the _size(C) > 1_, then filter out those words with a frequency less than 2: _["foo":3]_ Otherwise, don't filter any words.
 
 The final result _["foo"]_
-
-
-
-
-
-
- 

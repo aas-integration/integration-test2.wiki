@@ -23,11 +23,11 @@ The ontic labels and their link to concrete program constructs such as classes o
   - `clusters.json` file clustering classes with similar names across projects. Several strategies for name-based clustering are available.
 
 **Motivation:**
-### For clusters.json output 
+#### For clusters.json output 
 Our program similarity checking is based on flow-graphs whose nodes are labeled with types. To facilitate cross-project similarity checking, we need to re-label these graphs s.t. nodes labeled with class names that we consider similar are re-labeled to a shared label. For example, consider two methods in different projects that multiply vectors in 3D space. The methods are likely to be similar but the names and implementation details of the vector class may significantly differ from one project to the other. Hence, we use the clustering to identify that both classes are named ‘vector’, and we use the information that they occur in the same cluster to re-label our flow-graphs.
 
 
-###For `word_based_field_clusters.json`
+####For `word_based_field_clusters.json`
 
 Java types often do not capture the intent of what a variable is used for. However, Java programmers tend to use human-readable variable names to provide hints of this intent. For example, variables that describe the details of a person could be named `height`, `weight`, and `ssn`. While the purpose of these variables is obvious for a human, a static analysis tool would only see three integers. To retain some of this ontic information provided by the programmer, we `word_based_field_clusters.json` groups fields of the same type based on similarity in the naming. This does not tell the static analysis what `height` actually means, but it preserves the information that `height` is different from `ssn` which may in turn allow an analysis to infer better invariants (e.g., `height` is between 30 and 250, and `ssn` is between 100000000 and 999999999). 
 

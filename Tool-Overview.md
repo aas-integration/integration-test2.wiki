@@ -73,7 +73,7 @@ similarity score.
 ## Ontology Type Inference (OTI) 
 
 
-# General description
+**General description:**
 
 OTI supports other code analysis tools by propagating the ground truths about
 ontic types in the corpus. For example, ontic types help to distinguish two
@@ -81,10 +81,7 @@ functions with the same Java types and control flow graphs. OTI takes a minimal
 set of ground truths from other tools and then propagates them properly in the
 corpus by type inference based on ontology type rules.
 
-
-# Input and output of this tool
-
-## Input
+**Input:**
 
 Ground truths about ontic types in the corpus.
 A dictionary that contains:
@@ -134,7 +131,7 @@ A dictionary that contains:
     and field `externalForce` is related to ontology concept `force`.
 
 
-## Output
+**Output:**
 
 The corpus annotated with `@Ontology` type annotations propagated from the ground
 truths. For example, given the above mappings, the corpus would be annotated as
@@ -212,7 +209,7 @@ Note how the general rule for arrays applies in this example, resulting in
 the `SEQUENCE` annotation on all array types.
 
 
-# Process steps and data
+**Process steps and data:**
 
 - Steps
 
@@ -252,24 +249,26 @@ interface for running OTI by giving mappings.
 usage:
 
 1. insert rules mapping Java types to ontology concepts, then annotating
-the corpus based on these rules:
+the indicated projects in corpus based on these rules:
 
 ```bash
-python map2annotation --type-mapping <type_mappings>.json
+python map2annotation --type-mapping <type_mappings>.json --project-list projectA,projectB,...
 ```
 
-2. propagate annotations in the corpus by mappings from fields to an ontology
+2. propagate annotations in the indicated projects in corpus by mappings from fields to an ontology
 concept:
 
 ```bash
-python map2annotation --field-mapping <field_mappings>.json
+python map2annotation --field-mapping <field_mappings>.json --project-list projectA,projectB,...
 ```
 
 3. do both:
 
 ```bash
-python map2annotation --type-mapping <type_mappings>.json --field-mapping <field_mappings>.json
+python map2annotation --type-mapping <type_mappings>.json --field-mapping <field_mappings>.json --project-list projectA,projectB,...
 ```
+
+Note: `--project-list` is an optional option. If doesn't provide this argument, the `map2annotation` will run the propagation process on the whole corpus.
 
 Note: when called from the command line, `map2annotation` will clean the source
 code of OTI before updating the type rules and Ontology values.

@@ -248,15 +248,15 @@ interface for running OTI by giving mappings.
 
 usage:
 
-1. insert rules mapping Java types to ontology concepts, then annotating
-the indicated projects in corpus based on these rules:
+1. insert rules mapping Java types to ontology concepts, then annotate
+the indicated projects in the corpus based on these rules:
 
 ```bash
 python map2annotation --type-mapping <type_mappings>.json --project-list projectA,projectB,...
 ```
 
-2. propagate annotations in the indicated projects in corpus by mappings from fields to an ontology
-concept:
+2. propagate annotations in the indicated projects in the corpus by using mappings from fields to an ontology
+concept as ground truth:
 
 ```bash
 python map2annotation --field-mapping <field_mappings>.json --project-list projectA,projectB,...
@@ -268,7 +268,7 @@ python map2annotation --field-mapping <field_mappings>.json --project-list proje
 python map2annotation --type-mapping <type_mappings>.json --field-mapping <field_mappings>.json --project-list projectA,projectB,...
 ```
 
-Note: `--project-list` is an optional option. If doesn't provide this argument, the `map2annotation` will run the propagation process on the whole corpus.
+Note: `--project-list` is optional. If this argument isn't provided, the `map2annotation` will run the propagation process on the whole corpus.
 
 Note: when called from the command line, `map2annotation` will clean the source
 code of OTI before updating the type rules and Ontology values.

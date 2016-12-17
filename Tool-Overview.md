@@ -88,47 +88,47 @@ A dictionary that contains:
 
 1) mappings from Java types to an ontology concept, e.g.
 
-    ```
-    {
-        "Sequence": [
-            'TypeKind.ARRAY',
-            'java.util.List'
-        ]
-    }
-    ```
+```
+{
+    "Sequence": [
+        'TypeKind.ARRAY',
+        'java.util.List'
+    ]
+}
+```
 
-    This input tells OTI that Java `array` types and `java.util.List` are
-    related to the ontology concept `Sequence`.
+This input tells OTI that Java `array` types and `java.util.List` are
+related to the ontology concept `Sequence`.
 
 2) mappings from fields to an ontology concept, e.g.
 
-    ```
-    {
-         "mappings": [
-            {
-             "fields":[
-                "demo.package.Demo.externalVelocity",
-             ],
-             "label":[
-                "velocity"
-             ]
-            },
-            {
-             "fields":[
-                "demo.package.Demo.externalForce",
-             ],
-             "label":[
-                "force"
-             ]
-            },
-            ...
-        ]
-    }
-    ```
+```
+{
+     "mappings": [
+        {
+         "fields":[
+            "demo.package.Demo.externalVelocity",
+         ],
+         "label":[
+            "velocity"
+         ]
+        },
+        {
+         "fields":[
+            "demo.package.Demo.externalForce",
+         ],
+         "label":[
+            "force"
+         ]
+        },
+        ...
+    ]
+}
+```
 
-    This input tells OTI that in package `demo.package`, there is a class `Demo`,
-    whose field `externalVelocity` is related to ontology concept `velocity`,
-    and field `externalForce` is related to ontology concept `force`.
+This input tells OTI that in package `demo.package`, there is a class `Demo`,
+whose field `externalVelocity` is related to ontology concept `velocity`,
+and field `externalForce` is related to ontology concept `force`.
 
 
 **Output:**
@@ -139,40 +139,40 @@ below:
 
 Original file:
 
-    ```java
-    public class Demo {
-        Vector externalVelocity;
-        Vector externalForce;
+```java
+public class Demo {
+    Vector externalVelocity;
+    Vector externalForce;
 
-        public void applyVelocity(Vector velocity) {
-            externalVelocity.add(velocity);
-        }
-
-        public void applyForce(Vector force) {
-            externalForce.add(force);
-        }
+    public void applyVelocity(Vector velocity) {
+        externalVelocity.add(velocity);
     }
-    ```
+
+    public void applyForce(Vector force) {
+        externalForce.add(force);
+    }
+}
+```
 
 Annotated file:
 
-    ```java
-    import ontology.qual.Ontology;
-    import ontology.qual.OntologyValue;
+```java
+import ontology.qual.Ontology;
+import ontology.qual.OntologyValue;
 
-    public class Demo {
-        @Ontology(OntologyValue.VELOCITY_3D) Vector externalVelocity;
-        @Ontology(OntologyValue.FORCE_3D) Vector externalForce;
+public class Demo {
+    @Ontology(OntologyValue.VELOCITY_3D) Vector externalVelocity;
+    @Ontology(OntologyValue.FORCE_3D) Vector externalForce;
 
-        public void applyVelocity(@Ontology(OntologyValue.VELOCITY_3D) Vector velocity) {
-            ((@Ontology(OntologyValue.VELOCITY_3D) Vector) (externalVelocity.add(velocity)));
-        }
-
-        public void applyForce(@Ontology(OntologyValue.FORCE_3D) Vector force) {
-            ((@Ontology(OntologyValue.FORCE_3D) Vector) (externalForce.add(force)));
-        }
+    public void applyVelocity(@Ontology(OntologyValue.VELOCITY_3D) Vector velocity) {
+        ((@Ontology(OntologyValue.VELOCITY_3D) Vector) (externalVelocity.add(velocity)));
     }
-    ```
+
+    public void applyForce(@Ontology(OntologyValue.FORCE_3D) Vector force) {
+        ((@Ontology(OntologyValue.FORCE_3D) Vector) (externalForce.add(force)));
+    }
+}
+```
 
 Note how the input contained annotations for the two fields. These annotations
 have been propagated to the method parameters and the polymorphic method
@@ -181,29 +181,29 @@ invocations.
 
 Original file:
 
-    ```java
-    public static int [] sort(int [] unsorted) {
-        int [] sorted = new int[unsorted.length];
-        for (int i = 0; i < unsorted.length; i++) {
-            sorted[i] = unsorted[i];
-        }
-        Arrays.sort(sorted);
-        return sorted;
+```java
+public static int [] sort(int [] unsorted) {
+    int [] sorted = new int[unsorted.length];
+    for (int i = 0; i < unsorted.length; i++) {
+        sorted[i] = unsorted[i];
     }
-    ```
+    Arrays.sort(sorted);
+    return sorted;
+}
+```
 
 Annotated file:
 
-    ```java
-    public static int @Ontology(OntologyValue.SEQUENCE) [] sort(int @Ontology(OntologyValue.SEQUENCE) [] unsorted) {
-        int @Ontology(OntologyValue.SEQUENCE) [] sorted = new int[unsorted.length];
-        for (int i = 0; i < unsorted.length; i++) {
-            sorted[i] = unsorted[i];
-        }
-        Arrays.sort(sorted);
-        return sorted;
+```java
+public static int @Ontology(OntologyValue.SEQUENCE) [] sort(int @Ontology(OntologyValue.SEQUENCE) [] unsorted) {
+    int @Ontology(OntologyValue.SEQUENCE) [] sorted = new int[unsorted.length];
+    for (int i = 0; i < unsorted.length; i++) {
+        sorted[i] = unsorted[i];
     }
-    ```
+    Arrays.sort(sorted);
+    return sorted;
+}
+```
 
 Note how the general rule for arrays applies in this example, resulting in
 the `SEQUENCE` annotation on all array types.
@@ -246,7 +246,7 @@ the `SEQUENCE` annotation on all array types.
 `mapping_2_annotation` module in `integration-test2` provides a command-line
 interface for running OTI by giving mappings.
 
-usage:
+Usage:
 
 1. insert rules mapping Java types to ontology concepts, then annotate
 the indicated projects in the corpus based on these rules:
